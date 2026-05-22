@@ -1,0 +1,22 @@
+{% extends "base.html.twig" %}
+{% block title %}{{ parent() }} - Edit{% endblock %}
+{% block titre %}{{ parent()|upper }} Consultation du job {{ job.getType() }}{% endblock %}
+{% block body %}
+<h2> Entreprise : {{ job.company }} </h2>
+<h2> Description {{ job.description }} </h2>
+<h2> date d'expiration : {{job.getExpiresAt() | date('d-m-Y')}} </h2>
+<h2> email : {{ job.email }} </h2>
+<h3>Image</h3>
+{% if job.image is not null %}
+<img src="{{job.image.src}}" alt="{{job.image.alt}}" height="100">
+{% endif %}
+{% for candidature in listCandidatures %}
+<h4> Candidat </h4><br>
+<ul type="square">
+<li>{{ candidature.candidat}}</li>
+<li>{{ candidature.contenu}}</li>
+<li>{{ candidature.date | date('d-m-Y')}}</li>
+<li>=====================================</li>
+</ul>
+{% endfor %}
+{% endblock %}

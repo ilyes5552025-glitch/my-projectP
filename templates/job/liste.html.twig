@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<h2>Liste des jobs| <small> <a href="{{ path('ajout_job') }}">Ajouter</a>
+</small></h2></h2>
+<table class="table table-hover table-striped" border="1">
+<thead>
+<tr>
+<th>#</th>
+<th>Type</th>
+<th>Company</th>
+<th>Description</th>
+<th>date d'expiration</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+{% for job in lesJobs %}
+<tr>
+<td>{{ job.id }}</td>
+<td>{{ job.type | upper}} </td>
+<td>{{ job.company }}</td>
+<td>{{ job.description }}</td>
+<td>{{ job.expiresAt | date('d/m/yy')}} </td>
+<td>
+<a class="btn btn-primary" href="#">voir</a>
+<a class="btn btn-success" href="#"> Modifier</a>
+<a class="btn btn-danger" href="#">Supprimer</a>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% endblock %}

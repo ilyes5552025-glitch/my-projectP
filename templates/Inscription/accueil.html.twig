@@ -1,0 +1,16 @@
+{# templates/Inscription/accueil.html.twig #}
+{% extends "base.html.twig" %}
+{% block title %}{{parent()}} - Accueil{% endblock %}
+{% block titre %}{{parent()|upper}} - Session DSI 2026{% endblock %}
+{% block body %}
+<h2><span class='text-success'> Bienvenue à notre page d'accueil</span> </h2>
+<h1 id="lucky-number" data-number="{{ number }}">Your lucky number is {{ number }}</h1>
+{% endblock %}
+{% block javascripts %}
+{{ parent() }}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+initAccueilPage(); // Appelle la fonction du fichier inc.js
+});
+</script>
+{% endblock %}

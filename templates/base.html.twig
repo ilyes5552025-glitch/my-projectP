@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <link rel="stylesheet"
+        href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" crossorigin="anonymous"/>
+        <title>{% block title %}ISET SOUSSE JOB SEARCH{% endblock %}</title>
+    
+        {% block stylesheets %}
+        <link rel="stylesheet" type="text/css" href="{{asset('css/app.css')}}" />
+            
+        {% endblock %}
+
+        {% block javascripts %}
+            <script src="{{ asset('js/inc.js') }}"></script>
+        {% endblock %}
+    </head>
+    <body>
+    <img src="{{asset('images/pic.jpg')}}" title="my image" alt="My image" width="230" height="230">
+    <h1 class="text-center">
+        {% block titre %}Bienvenue a ISET SOUSSE Job Search{% endblock %}</h1>
+        {% block body %}{% endblock %}
+    </body>
+    
+</html>
